@@ -11,27 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('replies', function (Blueprint $table) {
+        Schema::create('posts', function (Blueprint $table) {
             $table->id();
+            $table->string('title');
             $table->text('body');
 
             // Foreign key for the user
             $table->foreignId('user_id')
                   ->constrained('users')
                   ->onDelete('cascade');
-
-            // Foreign key for the post
-            $table->foreignId('post_id')
-                  ->constrained('posts')
-                  ->onDelete('cascade');
-
-            // 👇 --- ADD THIS BLOCK --- 👇
-            // This is the recursive part. It can be null.
-            $table->foreignId('parent_id')
-                  ->nullable()
-                  ->constrained('replies') // Points to its own table!
-                  ->onDelete('cascade'); // If parent reply is deleted, delete children
-            // 👆 --- END OF BLOCK --- 👆
 
             $table->timestamps();
         });
